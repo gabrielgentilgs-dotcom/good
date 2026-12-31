@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Orçamento">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <title>Gerenciamento e relatórios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false" title="Ativar tema claro">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"></path>
+        </svg>
+    </button>
+    <button id="menu-backdrop" class="menu-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <nav id="site-menu" class="side-menu" aria-label="Menu principal" aria-hidden="true" inert>
+        <a href="index.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>
+                </svg>
+                <span>Orçamento</span>
+            </span>
+        </a>
+        <a href="leitor.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5v14M7 7v10M10 5v14M13 7v10M16 5v14M19 7v10M3 20h18"/>
+                </svg>
+                <span>Orçamento por leitor</span>
+            </span>
+        </a>
+        <a href="gerenciamento.html" aria-current="page">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>
+                    <circle cx="8" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/>
+                </svg>
+                <span>Gerenciamento e relatórios</span>
+            </span>
+        </a>
+        <a href="produtos.html#new-product-title">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16v13H4zM4 7l2-4h12l2 4M8 11h8"/>
+                </svg>
+                <span>Cadastrar / editar produtos</span>
+            </span>
+        </a>
+        <a href="impressoras.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+                    <path d="M17 11h.01"/>
+                </svg>
+                <span>Cadastrar impressoras</span>
+            </span>
+        </a>
+    </nav>
+
+    <main class="container products-page management-page">
+        <a class="back-button" href="index.html" aria-label="Voltar ao orçamento" title="Voltar ao orçamento">
+            <span aria-hidden="true">&larr;</span>
+            <span>Voltar ao orçamento</span>
+        </a>
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Visão do negócio</p>
+                <h1>Gerenciamento e relatórios</h1>
+                <p class="management-subtitle">Acompanhe suas vendas e descubra quais produtos têm melhor desempenho.</p>
+            </div>
+        </header>
+
+        <section class="quote-section management-filters" aria-labelledby="report-period-title">
+            <div>
+                <h2 id="report-period-title">Período do relatório</h2>
+                <p id="report-period-description">Selecione mês, trimestre ou ano para atualizar os indicadores.</p>
+            </div>
+            <div class="management-period-controls">
+                <label for="period-type">Período</label>
+                <select id="period-type">
+                    <option value="month">Mês</option>
+                    <option value="quarter">Trimestre</option>
+                    <option value="year">Ano</option>
+                </select>
+                <label id="period-value-label" for="period-value">Mês</label>
+                <input id="period-value" type="month">
+                <label id="quarter-label" for="quarter-value" hidden>Trimestre</label>
+                <select id="quarter-value" hidden>
+                    <option value="1">1º trimestre (jan-mar)</option>
+                    <option value="2">2º trimestre (abr-jun)</option>
+                    <option value="3">3º trimestre (jul-set)</option>
+                    <option value="4">4º trimestre (out-dez)</option>
+                </select>
+                <label id="year-label" for="year-value" hidden>Ano</label>
+                <select id="year-value" hidden></select>
+            </div>
+        </section>
+
+        <p id="report-status" class="management-status" role="status" aria-live="polite"></p>
+
+        <section id="management-metrics" class="management-metrics" aria-label="Resumo geral">
+            <article class="management-metric">
+                <span>Faturamento no período</span>
+                <strong id="metric-revenue">R$ 0,00</strong>
+                <small>Valor líquido registrado nas vendas</small>
+            </article>
+            <article class="management-metric">
+                <span>Peças vendidas</span>
+                <strong id="metric-units">0</strong>
+                <small>Unidades no período selecionado</small>
+            </article>
+        </section>
+
+        <section class="management-charts" aria-label="Gráficos de vendas">
+            <article class="products-panel management-chart-card">
+                <div class="management-card-heading">
+                    <div>
+                        <h2>Faturamento ao longo do período</h2>
+                        <p>Valores líquidos por mês ou por dia, conforme o filtro.</p>
+                    </div>
+                </div>
+                <div class="management-chart-wrap">
+                    <canvas id="revenue-chart" role="img" aria-label="Gráfico de faturamento ao longo do período">
+                        Gráfico de faturamento no período selecionado.
+                    </canvas>
+                </div>
+            </article>
+            <article class="products-panel management-chart-card">
+                <div class="management-card-heading">
+                    <div>
+                        <h2>Peças mais vendidas</h2>
+                        <p>Quantidade de unidades vendidas por produto.</p>
+                    </div>
+                </div>
+                <div class="management-chart-wrap">
+                    <canvas id="units-chart" role="img" aria-label="Gráfico dos produtos mais vendidos">
+                        Gráfico de unidades vendidas por produto.
+                    </canvas>
+                </div>
+            </article>
+        </section>
+
+        <section class="management-rankings" aria-label="Produtos em destaque">
+            <article class="products-panel">
+                <h2>Mais vendidas</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Produto</th><th>Unidades</th><th>Faturamento</th></tr></thead>
+                        <tbody id="best-sellers-list"></tbody>
+                    </table>
+                </div>
+            </article>
+            <article class="products-panel">
+                <h2>Menos vendidas</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Produto</th><th>Unidades</th><th>Faturamento</th></tr></thead>
+                        <tbody id="least-sellers-list"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="products-panel management-report" aria-labelledby="general-report-title">
+            <div class="management-card-heading">
+                <div>
+                    <h2 id="general-report-title">Relatório geral de produtos</h2>
+                    <p id="report-table-summary">Resumo de vendas no período selecionado.</p>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr><th>Produto</th><th>Código</th><th>Unidades</th><th>Faturamento</th><th>Estoque atual</th></tr>
+                    </thead>
+                    <tbody id="general-report-list"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="abc-report" class="products-panel management-report abc-report" aria-labelledby="abc-report-title">
+            <div class="management-card-heading">
+                <div>
+                    <h2 id="abc-report-title">Curva ABC</h2>
+                    <p>Classificação pela participação no faturamento: A até 80%, B até 95% e C acima de 95%.</p>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classe</th>
+                            <th>Produto</th>
+                            <th>Código</th>
+                            <th>Unidades</th>
+                            <th>Faturamento</th>
+                            <th>Participação</th>
+                            <th>Acumulado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="abc-report-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="menu.js"></script>
+    <script src="gerenciamento.js"></script>
+</body>
+</html>

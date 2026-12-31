@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Orçamento">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <title>Impressoras cadastradas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false" title="Ativar tema claro">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"></path>
+        </svg>
+    </button>
+    <button id="menu-backdrop" class="menu-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <nav id="site-menu" class="side-menu" aria-label="Menu principal" aria-hidden="true" inert>
+        <a href="index.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>
+                </svg>
+                <span>Orçamento</span>
+            </span>
+        </a>
+        <a href="leitor.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5v14M7 7v10M10 5v14M13 7v10M16 5v14M19 7v10M3 20h18"/>
+                </svg>
+                <span>Orçamento por leitor</span>
+            </span>
+        </a>
+        <a href="gerenciamento.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>
+                    <circle cx="8" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/>
+                </svg>
+                <span>Gerenciamento e relatórios</span>
+            </span>
+        </a>
+        <a href="produtos.html#new-product-title">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16v13H4zM4 7l2-4h12l2 4M8 11h8"/>
+                </svg>
+                <span>Cadastrar / editar produtos</span>
+            </span>
+        </a>
+        <a href="impressoras.html" aria-current="page">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+                    <path d="M17 11h.01"/>
+                </svg>
+                <span>Cadastrar impressoras</span>
+            </span>
+        </a>
+    </nav>
+
+    <main class="container products-page">
+        <a class="back-button" href="index.html" aria-label="Voltar ao orçamento" title="Voltar ao orçamento">
+            <span aria-hidden="true">&larr;</span>
+            <span>Voltar ao orçamento</span>
+        </a>
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Dispositivos</p>
+                <h1>Cadastro de impressoras</h1>
+            </div>
+        </header>
+
+        <section class="quote-section printer-section" aria-labelledby="new-printer-title">
+            <h2 id="new-printer-title">Adicionar impressora</h2>
+            <form id="printer-form" class="printer-form">
+                <label for="printer-name">Nome para identificar
+                    <input id="printer-name" type="text" autocomplete="off" placeholder="Ex.: Impressora do caixa" required>
+                </label>
+                <label for="printer-ip">Endereço IP
+                    <input id="printer-ip" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 192.168.1.50" required>
+                </label>
+                <label for="printer-port">Porta de impressão
+                    <input id="printer-port" type="number" min="1" max="65535" value="9100" required>
+                </label>
+                <button type="submit">Cadastrar impressora</button>
+            </form>
+            <button id="test-print-agent-button" type="button" class="secondary-button">Testar agente local</button>
+            <p id="printer-status" class="form-status" role="status" aria-live="polite"></p>
+            <p class="printer-guidance">Cadastre o nome, o IP e a porta da impressora térmica. A porta padrão de impressão por rede é 9100.</p>
+            <p class="printer-guidance">Antes de imprimir, execute <strong>iniciar-impressora-local.bat</strong>. O computador e a impressora precisam estar na mesma rede. Use “Testar agente local” para enviar um teste pela rede.</p>
+        </section>
+
+        <section class="products-panel printer-list-panel" aria-labelledby="registered-printers-title">
+            <h2 id="registered-printers-title">Impressoras cadastradas</h2>
+            <div class="table-scroll">
+                <table class="management-table printer-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Endereço IP</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="printer-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="app-alert-dialog" class="app-alert-dialog">
+        <form method="dialog">
+            <p class="eyebrow">Aviso</p>
+            <h2 id="app-alert-title">Atenção</h2>
+            <p id="app-alert-message"></p>
+            <div class="quote-item-actions">
+                <button type="submit" class="app-alert-confirm-button">Entendido</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="impressoras.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

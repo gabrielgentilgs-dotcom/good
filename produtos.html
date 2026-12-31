@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Orçamento">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <title>Gerenciar produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false" title="Ativar tema claro">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"></path>
+        </svg>
+    </button>
+    <button id="menu-backdrop" class="menu-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <nav id="site-menu" class="side-menu" aria-label="Menu principal" aria-hidden="true" inert>
+        <a href="index.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>
+                </svg>
+                <span>Orçamento</span>
+            </span>
+        </a>
+        <a href="leitor.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5v14M7 7v10M10 5v14M13 7v10M16 5v14M19 7v10M3 20h18"/>
+                </svg>
+                <span>Orçamento por leitor</span>
+            </span>
+        </a>
+        <a href="gerenciamento.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>
+                    <circle cx="8" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/>
+                </svg>
+                <span>Gerenciamento e relatórios</span>
+            </span>
+        </a>
+        <a href="produtos.html#new-product-title">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16v13H4zM4 7l2-4h12l2 4M8 11h8"/>
+                </svg>
+                <span>Cadastrar / editar produtos</span>
+            </span>
+        </a>
+        <a href="impressoras.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+                    <path d="M17 11h.01"/>
+                </svg>
+                <span>Cadastrar impressoras</span>
+            </span>
+        </a>
+    </nav>
+
+    <main class="container products-page">
+        <a class="back-button" href="index.html" aria-label="Voltar ao orçamento" title="Voltar ao orçamento">
+            <span aria-hidden="true">&larr;</span>
+            <span>Voltar ao orçamento</span>
+        </a>
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Catálogo</p>
+                <h1>Cadastro e edição de produtos</h1>
+            </div>
+        </header>
+
+        <section class="quote-section" aria-labelledby="new-product-title">
+            <h2 id="new-product-title">Cadastrar novo produto</h2>
+            <form id="new-product-form" class="new-product-form">
+                <input id="new-product-tag" type="text" aria-label="Tag opcional" placeholder="Tag (opcional)">
+                <input id="new-product-code" type="text" aria-label="Código do produto" placeholder="Código" required>
+                <input id="new-product-name" type="text" aria-label="Nome do produto" placeholder="Nome do produto" required>
+                <input id="new-product-description" type="text" aria-label="Descrição opcional" placeholder="Descrição (opcional)">
+                <input id="new-product-value" type="text" inputmode="decimal" aria-label="Valor unitário em reais" placeholder="Valor unitário (R$)" required>
+                <input id="new-product-quantity" type="number" min="0" step="1" aria-label="Quantidade em estoque" placeholder="Quantidade" required>
+                <button type="submit">Cadastrar produto</button>
+            </form>
+            <div class="import-tools">
+                <input id="product-import-input" type="file" accept=".xlsx,.xls,.csv" hidden>
+                <button id="product-import-button" type="button">Importar produtos</button>
+                <button id="download-product-template-button" type="button" class="secondary-button">Baixar modelo Excel</button>
+                <button id="download-product-backup-button" type="button">Baixar backup dos produtos</button>
+                <span id="product-import-status" role="status" aria-live="polite"></span>
+            </div>
+            <div class="import-help" aria-label="Orientações sobre importação e backup">
+                <p><strong>Importar:</strong> use o modelo Excel para organizar os produtos.</p>
+                <p><strong>Códigos repetidos:</strong> produtos já cadastrados serão ignorados.</p>
+                <p><strong>Backup:</strong> inclui os produtos e seus históricos.</p>
+            </div>
+        </section>
+
+        <h2>Localizar produto para editar</h2>
+        <div class="manager-search" aria-label="Filtros de produtos">
+            <select id="edit-tag-search" aria-label="Filtrar por tag">
+                <option value="">Todas as tags</option>
+            </select>
+            <input id="edit-code-search" type="search" aria-label="Filtrar por código" placeholder="Filtrar por código">
+            <input id="edit-name-search" type="search" aria-label="Filtrar por produto" placeholder="Filtrar por produto">
+            <input id="edit-description-search" type="search" aria-label="Filtrar por descrição" placeholder="Filtrar por descrição">
+            <input id="edit-value-search" type="search" aria-label="Filtrar por valor" placeholder="Filtrar por valor">
+            <input id="edit-quantity-search" type="search" aria-label="Filtrar por quantidade" placeholder="Filtrar por quantidade">
+        </div>
+
+        <section class="products-panel" aria-labelledby="products-list-title">
+            <h2 id="products-list-title">Produtos cadastrados</h2>
+            <div class="section-guidance">
+                <p><strong>Editar:</strong> dê dois cliques no produto ou selecione a linha e pressione Enter.</p>
+                <p><strong>Salvar:</strong> depois de editar, clique em “Salvar” abaixo da lista.</p>
+            </div>
+            <div class="table-scroll">
+                <table class="management-table">
+                    <thead>
+                        <tr>
+                            <th>Tag</th>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="management-product-list"></tbody>
+                </table>
+            </div>
+            <div class="bulk-save-actions">
+                <span id="save-all-status" role="status" aria-live="polite"></span>
+                <div class="bulk-action-buttons">
+                    <button id="delete-all-products-button" type="button" class="danger-button">Excluir tudo</button>
+                    <button id="save-all-products-button" type="button" aria-label="Salvar todas as alterações">Salvar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="delete-all-dialog" class="danger-dialog">
+        <form id="delete-all-form">
+            <p class="eyebrow">Ação irreversível</p>
+            <h2>Excluir todos os produtos?</h2>
+            <p>Esta ação apagará permanentemente o cadastro completo. Para confirmar, digite a palavra abaixo.</p>
+            <strong id="delete-confirmation-word" class="confirmation-word" aria-live="polite"></strong>
+            <label for="delete-confirmation-input">Digite a palavra de confirmação</label>
+            <input id="delete-confirmation-input" type="text" autocomplete="off" required>
+            <div class="quote-item-actions">
+                <button id="cancel-delete-all-button" type="button" class="secondary-button">Cancelar</button>
+                <button type="submit" class="danger-button">Confirmar exclusão</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="app-alert-dialog" class="app-alert-dialog">
+        <form method="dialog">
+            <p class="eyebrow">Aviso</p>
+            <h2 id="app-alert-title">Atenção</h2>
+            <p id="app-alert-message"></p>
+            <div class="quote-item-actions">
+                <button type="submit" class="app-alert-confirm-button">Entendido</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="produtos.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

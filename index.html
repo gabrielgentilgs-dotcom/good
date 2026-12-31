@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Orçamento">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32-v2.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-v2.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <title>Novo orçamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false" title="Ativar tema claro">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"></path>
+        </svg>
+    </button>
+    <button id="menu-backdrop" class="menu-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <nav id="site-menu" class="side-menu" aria-label="Menu principal" aria-hidden="true" inert>
+        <button id="open-client-dialog-button" type="button" class="menu-client-button">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/>
+                </svg>
+                <span>Cadastrar cliente</span>
+            </span>
+            <kbd>F1</kbd>
+        </button>
+        <a href="index.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h3"/>
+                </svg>
+                <span>Orçamento</span>
+            </span>
+        </a>
+        <a href="leitor.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 5v14M7 7v10M10 5v14M13 7v10M16 5v14M19 7v10M3 20h18"/>
+                </svg>
+                <span>Orçamento por leitor</span>
+            </span>
+        </a>
+        <a href="gerenciamento.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/>
+                    <circle cx="8" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/>
+                </svg>
+                <span>Gerenciamento e relatórios</span>
+            </span>
+        </a>
+        <a href="produtos.html#new-product-title">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16v13H4zM4 7l2-4h12l2 4M8 11h8"/>
+                </svg>
+                <span>Cadastrar / editar produtos</span>
+            </span>
+        </a>
+        <a href="impressoras.html">
+            <span class="menu-item-content">
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>
+                    <path d="M17 11h.01"/>
+                </svg>
+                <span>Cadastrar impressoras</span>
+            </span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Área comercial</p>
+                <h1>Novo orçamento</h1>
+            </div>
+            <span class="page-status"><span aria-hidden="true"></span> Sistema ativo</span>
+        </header>
+
+        <section class="quote-section" aria-labelledby="quote-title">
+            <div class="quote-section-heading">
+                <div>
+                    <h2 id="quote-title">Orçamento</h2>
+                    <p id="quote-client-meta" class="quote-client-meta">Cliente não informado</p>
+                    <p id="quote-print-date" class="quote-print-date"></p>
+                </div>
+            </div>
+            <div id="quote-items-area" class="table-scroll quote-scroll-box" aria-label="Itens do orçamento">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Valor unitário</th>
+                            <th>Desconto</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quote-item-list"></tbody>
+                </table>
+            </div>
+            <div id="quote-print-receipt" class="quote-print-receipt" aria-hidden="true"></div>
+            <div class="quote-help">
+                <p><strong>Remover item:</strong> selecione a linha e pressione Delete, ou clique com o botão direito e escolha “Apagar”.</p>
+                <p>A remoção do orçamento não altera o estoque.</p>
+            </div>
+            <div class="quote-total-row">
+                <p class="quote-total">Total: <strong id="quote-total">R$ 0,00</strong></p>
+                <select id="quote-printer-select" aria-label="Impressora cadastrada">
+                    <option value="">Selecione uma impressora</option>
+                </select>
+                <button id="print-quote-button" type="button" disabled>Imprimir orçamento</button>
+                <button id="register-sale-button" type="button" disabled>Registrar venda</button>
+                <button id="save-quote-pdf-button" type="button" disabled>Salvar em PDF</button>
+            </div>
+            <p class="quote-print-help">Para envio direto pela rede, mantenha o agente local de impressão aberto na porta 9101. O sistema envia à impressora pelo IP e pela porta cadastrados (normalmente 9100). Você também pode usar a impressão comum do Windows.</p>
+            <p id="quote-action-status" class="quote-pdf-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="products-section" aria-labelledby="products-title">
+            <h2 id="products-title">Produtos</h2>
+            <p class="product-touch-help">No celular, mantenha o produto pressionado para adicionar ao orçamento ou ver o histórico.</p>
+            <div class="toolbar">
+                <select id="tag-search" aria-label="Filtrar por tag">
+                    <option value="">Todas as tags</option>
+                </select>
+                <input id="code-search" type="search" aria-label="Filtrar por código" placeholder="Filtrar por código">
+                <input id="name-search" type="search" aria-label="Filtrar por produto" placeholder="Filtrar por produto">
+                <input id="description-search" type="search" aria-label="Filtrar por descrição" placeholder="Filtrar por descrição">
+                <input id="value-search" type="search" aria-label="Filtrar por valor" placeholder="Filtrar por valor">
+                <input id="quantity-search" type="search" aria-label="Filtrar por quantidade" placeholder="Filtrar por quantidade">
+            </div>
+            <div class="table-scroll product-table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Descrição</th>
+                            <th>Tag</th>
+                            <th>Valor</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="quote-context-menu" class="quote-context-menu" role="menu" hidden>
+        <button id="delete-quote-item-button" type="button" role="menuitem">Apagar</button>
+    </div>
+    <div id="product-action-menu" class="product-action-menu" role="group" aria-label="Ações do produto" hidden>
+        <button id="add-product-from-menu-button" type="button">
+            <span class="product-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span>Adicionar ao orçamento</span>
+        </button>
+        <button id="view-product-history-menu-button" type="button">
+            <span class="product-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
+            </span>
+            <span>Ver histórico</span>
+        </button>
+    </div>
+
+    <dialog id="app-alert-dialog" class="app-alert-dialog">
+        <form method="dialog">
+            <p class="eyebrow">Aviso</p>
+            <h2 id="app-alert-title">Atenção</h2>
+            <p id="app-alert-message"></p>
+            <div class="quote-item-actions">
+                <button type="submit" class="app-alert-confirm-button">Entendido</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="client-dialog" class="client-dialog">
+        <form id="client-form">
+            <p class="eyebrow">Cadastro rápido</p>
+            <h2>Dados da venda</h2>
+            <label for="client-name">Nome do cliente</label>
+            <input id="client-name" type="text" autocomplete="name" placeholder="Digite o nome completo" required>
+            <label id="sale-location-label" for="sale-location">Local da venda</label>
+            <select id="sale-location" required>
+                <option value="">Selecione o local</option>
+            </select>
+            <div class="quote-item-actions">
+                <button id="cancel-client-button" type="button" class="secondary-button">Cancelar</button>
+                <button type="submit">Ir para o orçamento</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="quote-item-dialog">
+        <form id="quote-item-form">
+            <h2 id="quote-item-dialog-title">Adicionar item ao orçamento</h2>
+            <label for="quote-item-value">Valor unitário (R$)</label>
+            <input id="quote-item-value" type="number" min="0" step="0.01" required>
+            <label id="quote-item-quantity-label" for="quote-item-quantity">Quantidade</label>
+            <input id="quote-item-quantity" type="number" min="1" step="1" value="1" required>
+            <label for="quote-item-discount">Desconto (%)</label>
+            <input id="quote-item-discount" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal">
+            <p id="quote-item-discount-preview" class="discount-preview" role="status" aria-live="polite">
+                Desconto: R$ 0,00
+            </p>
+            <div class="quote-item-actions">
+                <button id="cancel-quote-item-button" type="button" class="secondary-button">Cancelar</button>
+                <button type="submit">Adicionar ao orçamento</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="product-history-dialog" class="product-history-dialog">
+        <div class="product-history-content">
+            <div class="product-history-heading">
+                <div>
+                    <p class="eyebrow">Detalhes do produto</p>
+                    <h2 id="product-history-title"></h2>
+                    <p id="product-history-stock" class="quote-client-meta"></p>
+                </div>
+                <button id="close-product-history-button" type="button" class="secondary-button" aria-label="Fechar histórico">Fechar</button>
+            </div>
+            <div class="product-history-panels">
+                <section class="history-panel" aria-labelledby="sales-history-title">
+                    <h3 id="sales-history-title">Histórico de vendas</h3>
+                    <div id="product-sales-history" class="history-list"></div>
+                </section>
+                <section class="history-panel" aria-labelledby="stock-history-title">
+                    <h3 id="stock-history-title">Histórico de entradas de estoque</h3>
+                    <div id="product-stock-history" class="history-list"></div>
+                </section>
+                <section class="history-panel" aria-labelledby="movement-history-title">
+                    <h3 id="movement-history-title">Movimentações manuais</h3>
+                    <div id="product-movement-history" class="history-list"></div>
+                </section>
+            </div>
+            <div class="quote-item-actions">
+                <button id="add-history-product-button" type="button">Adicionar ao orçamento</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="register-sale-dialog" class="app-alert-dialog">
+        <form id="register-sale-form">
+            <p class="eyebrow">Confirmar operação</p>
+            <h2>Registrar venda?</h2>
+            <p id="register-sale-summary"></p>
+            <p>O estoque será atualizado e a venda ficará no histórico de cada produto.</p>
+            <div class="quote-item-actions">
+                <button id="cancel-register-sale-button" type="button" class="secondary-button">Voltar</button>
+                <button type="submit" class="danger-button">Confirmar venda</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.12/vfs_fonts.js"></script>
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>
